@@ -1,0 +1,36 @@
+[0m00:21:43.705822 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x1095dcef0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d4bef0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d4bc80>]}
+
+
+============================== 00:21:43.726789 | b49b3aa4-239d-4dba-bd3e-9b46bfa2ca52 ==============================
+[0m00:21:43.726789 [info ] [MainThread]: Running with dbt=1.11.7
+[0m00:21:43.727148 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'introspect': 'True', 'log_path': 'logs', 'static_parser': 'True', 'version_check': 'True', 'warn_error': 'None', 'use_colors': 'True', 'indirect_selection': 'eager', 'target_path': 'None', 'quiet': 'False', 'debug': 'False', 'send_anonymous_usage_stats': 'True', 'no_print': 'None', 'empty': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'profiles_dir': '/Users/christopher.thomas/.dbt', 'write_json': 'True', 'fail_fast': 'False', 'cache_selected_only': 'False', 'use_experimental_parser': 'False', 'log_format': 'default', 'partial_parse': 'True', 'printer_width': '80', 'invocation_command': 'dbt init'}
+[0m00:22:14.112035 [error] [MainThread]: Encountered an error:
+
+[0m00:22:14.121941 [error] [MainThread]: Traceback (most recent call last):
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/dbt/cli/requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/dbt/cli/requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/dbt/cli/main.py", line 483, in init
+    results = task.run()
+              ^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/dbt/task/init.py", line 324, in run
+    project_name = self.get_valid_project_name()
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/dbt/task/init.py", line 278, in get_valid_project_name
+    name = click.prompt("Enter a name for your project (letters, digits, underscore)")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/click/termui.py", line 171, in prompt
+    value = prompt_func(prompt)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/Users/christopher.thomas/Documents/AWS_DBT_Snowflake/.venv/lib/python3.12/site-packages/click/termui.py", line 154, in prompt_func
+    raise Abort() from None
+click.exceptions.Abort
+
+[0m00:22:14.144708 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": false, "command_wall_clock_time": 30.485735, "process_in_blocks": "0", "process_kernel_time": 0.431167, "process_mem_max_rss": "136855552", "process_out_blocks": "0", "process_user_time": 1.816938}
+[0m00:22:14.145819 [debug] [MainThread]: Command `dbt init` failed at 00:22:14.145632 after 30.49 seconds
+[0m00:22:14.146823 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x108cbaf30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109d7f740>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x107f209e0>]}
+[0m00:22:14.147650 [debug] [MainThread]: Flushing usage events
+[0m00:22:15.334498 [debug] [MainThread]: An error was encountered while trying to flush usage events
