@@ -1,0 +1,9 @@
+sources:
+  - name: staging
+    database: '{{target.database}}'
+    schema: staging 
+    tables:
+      - name: bookings
+      - name: hosts
+      - name: listings
+      

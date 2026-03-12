@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: bronze_bookings # Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: table
+
+  - name: bronze_hosts
+    config:
+      materialized: table
+    columns: # <--- Moved out of config, parallel to name and config
+      - name: host_id
+        description: "The unique identifier for each host."
+        data_tests:
+          - not_null
+          - unique
+          - cnot_even:
+                config:
+                  severity: warn
+
+  - name: bronze_listings # Must match the filename of a model -- including case sensitivity.
+    config:
+      materialized: table
